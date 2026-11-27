@@ -1,30 +1,3 @@
-"""
-misturador_fd.py  -  Núcleo numérico
-====================================
-Refaz, em Python e por volumes finitos, o caso "Misturador estático"
-do artigo de Rocha e Silveira (Rev. Bras. Ens. Fís. 34(3), 4306, 2012),
-originalmente resolvido no Ansys-CFX (também volumes finitos).
-
-Princípios do artigo que foram mantidos
----------------------------------------
-* Só a região central do "T" é simulada (Figs. 10 e 11 do artigo).
-* Vazões de entrada vindas de Bernoulli:  V2 = sqrt(2 g Δh),  Q = A V2,
-  ṁ_quente = Q / (2 v_quente),  ṁ_frio = Q / (2 v_frio)   (Eq. 2 e seguintes).
-* Duas entradas opostas (80 °C e 5 °C), uma saída pela perna vertical.
-* Turbulência representada por viscosidade/difusividade efetiva (o artigo usa k-ε).
-* Temperatura de saída = média ponderada pelo fluxo (como no artigo).
-* Erro relativo = |T_exp - T_sim| / T_exp * 100  (como no artigo).
-
-Modelo (2D, plano do T)
------------------------
-* Escoamento: volumes finitos em malha deslocada (velocidades nas faces, pressão
-  nos centros das células), advecção upwind de 1ª ordem, difusão com viscosidade
-  efetiva e acoplamento pressão-velocidade por passo fracionado (projeção).
-  A equação de Poisson da pressão tem matriz constante e é resolvida por LU.
-* Temperatura: advecção-difusão em forma de balanço de fluxos por célula, com os
-  fluxos de massa vindos das faces do escoamento (divergente nulo).
-* Regime permanente obtido por avanço pseudo-temporal explícito.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass, replace

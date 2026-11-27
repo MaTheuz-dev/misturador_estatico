@@ -1,13 +1,3 @@
-"""
-interface_simples.py  -  Versão enxuta para apresentação
-Uso:  python interface_simples.py
-Requer: misturador_fd.py na mesma pasta + numpy, scipy, matplotlib
-
-O erro é calculado para QUALQUER combinação de temperaturas:
-  erro = |T_experimental - T_simulada| / T_experimental * 100   (definição do artigo)
-Basta informar a T experimental medida naquelas condições.
-Se o campo ficar vazio, mostra só a temperatura simulada e o balanço de energia.
-"""
 import threading
 import queue
 import tkinter as tk
